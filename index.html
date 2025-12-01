@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="bg">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>5а клас 112 — Актуализация на логото 1.20</title>
+	<style>
+		:root{
+			--bg1:#03040a;
+			--bg2:#071129;
+			--accent:#9be9ff;
+			--glow:#6fe8ff;
+			--card:#0d1220;
+			--light-on:#ffd166;
+			--light-off:#3b3b3b;
+		}
+		html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+		body{
+			background: radial-gradient(1200px 600px at 10% 10%, rgba(12,32,64,0.35), transparent), linear-gradient(180deg,var(--bg1),var(--bg2));
+			color:#eaf6ff;display:flex;align-items:center;justify-content:center;padding:32px;overflow:hidden
+		}
+		.stage{
+			width:100%;max-width:980px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+			border-radius:20px;padding:36px;box-shadow:0 10px 40px rgba(2,6,23,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+			position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+		}
+		header{display:flex;gap:28px;align-items:center}
+		.logo-wrap{flex:0 0 220px;display:flex;align-items:center;justify-content:center}
+		.logo{width:200px;height:200px;display:block;object-fit:contain;border-radius:16px;box-shadow:0 6px 30px rgba(0,0,0,0.6),0 0 40px rgba(110,220,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:8px}
+		.title{flex:1}
+		h1{margin:0;font-size:28px;letter-spacing:0.6px;color:#e7f9ff;text-shadow:0 6px 18px rgba(55,120,180,0.08)}
+		.subtitle{margin-top:8px;color:rgba(230,245,255,0.9);font-size:16px}
+		.update{display:inline-block;margin-top:16px;padding:12px 16px;border-radius:999px;background:linear-gradient(90deg, rgba(155,233,255,0.12), rgba(155,233,255,0.06));color:var(--accent);font-weight:700;box-shadow:0 6px 22px rgba(86,160,200,0.06);}
+		.decor{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+		.badge{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);font-size:13px}
+
+		/* Коледни лампички */
+		.lights{position:absolute;left:0;right:0;top:8px;height:40px;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:20}
+		.strand{width:90%;height:2px;background:rgba(255,255,255,0.06);position:relative;border-radius:2px}
+		.bulb{position:absolute;top:-8px;width:14px;height:20px;border-radius:4px;transform-origin:center;box-shadow:0 5px 14px rgba(0,0,0,0.6)}
+		.bulb::after{content:'';position:absolute;left:50%;top:-6px;width:6px;height:6px;border-radius:50%;transform:translateX(-50%)}
+		.bulb.c1{background:#ff6b6b;left:4%}
+		.bulb.c2{background:#ffd166;left:14%}
+		.bulb.c3{background:#6bcB77;left:24%}
+		.bulb.c4{background:#6fe8ff;left:34%}
+		.bulb.c5{background:#b28bff;left:44%}
+		.bulb.c6{background:#ff6b6b;left:58%}
+		.bulb.c7{background:#ffd166;left:70%}
+		.bulb.c8{background:#6bcB77;left:82%}
+		@keyframes blink{0%,100%{filter:brightness(0.85);transform:scale(1)}50%{filter:brightness(1.8) drop-shadow(0 0 10px rgba(255,255,255,0.08));transform:scale(1.06)}}
+		.bulb{animation:blink 1.2s infinite ease-in-out}
+		.bulb.c3{animation-delay:0.18s}.bulb.c4{animation-delay:0.3s}.bulb.c5{animation-delay:0.42s}.bulb.c6{animation-delay:0.9s}.bulb.c7{animation-delay:0.6s}.bulb.c8{animation-delay:0.75s}
+
+		/* Елементи за анимация на сняг */
+		.snowflake{position:absolute;top:-10vh;left:0;width:8px;height:8px;background:linear-gradient(180deg,#fff,#ccecff);border-radius:50%;opacity:0.95;filter:blur(.25px);pointer-events:none}
+		@keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translateY(120vh) translateX(60px) rotate(360deg);opacity:0.9}}
+
+		/* Подкарта за съобщение */
+		.message{margin-top:20px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(10,20,32,0.6), rgba(6,10,18,0.55));border:1px solid rgba(255,255,255,0.02);display:flex;align-items:center;gap:16px}
+		.message .text{flex:1}
+		.message h2{margin:0;font-size:18px;color:#dff6ff}
+		.message p{margin:6px 0 0;color:rgba(220,245,255,0.85)}
+
+		/* Конфети */
+		.confetti{position:absolute;inset:0;pointer-events:none}
+		.piece{position:absolute;width:8px;height:12px;border-radius:2px;opacity:0.95;transform-origin:center;animation:conf-drop linear infinite}
+		@keyframes conf-drop{0%{transform:translateY(-10vh) rotate(0) scale(1);opacity:1}100%{transform:translateY(110vh) rotate(540deg) scale(.9);opacity:0.9}}
+
+		/* малък футър */
+		footer{margin-top:18px;color:rgba(200,235,255,0.6);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+
+		/* адаптивно */
+		@media (max-width:640px){
+			.logo-wrap{flex:0 0 140px}
+			.logo{width:120px;height:120px}
+			.stage{padding:20px}
+			h1{font-size:20px}
+		}
+	</style>
+</head>
+<body>
+	<div class="stage" role="main">
+		<div class="lights" aria-hidden="true">
+			<div class="strand">
+				<span class="bulb c1"></span>
+				<span class="bulb c2"></span>
+				<span class="bulb c3"></span>
+				<span class="bulb c4"></span>
+				<span class="bulb c5"></span>
+				<span class="bulb c6"></span>
+				<span class="bulb c7"></span>
+				<span class="bulb c8"></span>
+			</div>
+		</div>
+
+		<header>
+			<div class="logo-wrap">
+				<img src="viber_image_2025-12-01_17-51-02-596.jpg" alt="Лого на Negame Team" class="logo" id="logoImg">
+			</div>
+			<div class="title">
+				<h1>5а клас 112 — Ново лого</h1>
+				<div class="subtitle">Това е новото лого — актуализация <strong>1.20</strong>. Добре дошли в обновения облик!</div>
+				<div class="decor">
+					<span class="update">Актуализация 1.20</span>
+					<span class="badge">Празнична тема</span>
+					<span class="badge">Висок контраст</span>
+				</div>
+			</div>
+		</header>
+
+		<div class="message">
+			<div class="text">
+				<h2>Ново лого — Актуализация 1.20</h2>
+				<p>Актуализирахме брандирането с освежено лого. Малки визуални промени и празничен елемент — перфектно за сезона!</p>
+			</div>
+			<div style="min-width:220px;text-align:center">
+				<button id="saveBtn" onclick="downloadExample()" style="background:linear-gradient(90deg,#4fd9ff,#7ae6ff);border:0;padding:10px 14px;border-radius:10px;color:#01303b;font-weight:700;cursor:pointer">Запази логото</button>
+			</div>
+		</div>
+
+		<footer>
+			<div>Създадено с внимание от <strong>Negame Team</strong></div>
+			<div style="opacity:0.8"><v1 class="20">1.20</v1> • 2025</div>
+		</footer>
+
+		<div class="confetti" id="confetti"></div>
+	</div>
+
+	<script>
+		// Създаване на снежинки
+		const stage = document.querySelector('.stage');
+		function makeSnow(count){
+			for(let i=0;i<count;i++){
+				const s = document.createElement('div');
+				s.className='snowflake';
+				const size = (Math.random()*10)+4;
+				s.style.width = size+'px';
+				s.style.height = size+'px';
+				s.style.left = Math.random()*100 + '%';
+				s.style.opacity = 0.6 + Math.random()*0.4;
+				s.style.animationDuration = (6 + Math.random()*6)+'s';
+				s.style.animationDelay = (Math.random()*3)+'s';
+				s.style.transform = 'translateX(' + (Math.random()*40-20) + 'px)';
+				s.style.animationName = 'fall';
+				s.style.animationTimingFunction='linear';
+				s.style.zIndex=5;
+				stage.appendChild(s);
+				// remove after animation roughly
+				setTimeout(()=>s.remove(), 16000);
+			}
+		}
+		// периодично генериране на сняг
+		setInterval(()=>makeSnow(6), 1200);
+		makeSnow(12);
+
+		// Конфети
+		const confRoot = document.getElementById('confetti');
+		function spawnConfetti(n){
+			const colors = ['#ff6b6b','#ffd166','#6bcB77','#6fe8ff','#b28bff'];
+			for(let i=0;i<n;i++){
+				const p = document.createElement('div');
+				p.className='piece';
+				p.style.left = Math.random()*100+'%';
+				p.style.top = (-10 - Math.random()*20)+'vh';
+				p.style.background = colors[Math.floor(Math.random()*colors.length)];
+				p.style.transform = 'rotate(' + Math.random()*360 + 'deg)';
+				p.style.animationDuration = (4 + Math.random()*3)+'s';
+				p.style.opacity = 0.95;
+				confRoot.appendChild(p);
+				setTimeout(()=>p.remove(), 9000);
+			}
+		}
+		// от време на време избухване на конфети
+		setInterval(()=>spawnConfetti(18), 5000);
+		spawnConfetti(24);
+
+		// Проста помощна функция за изтегляне: опитва да свали текущото заредено изображение на логото
+		function downloadExample(){
+			const img = document.getElementById('logoImg');
+			if(!img || !img.src){alert('Лого не е намерено.');return}
+			const link = document.createElement('a');
+			link.href = img.src;
+			link.download = 'viber_image_2025-12-01_17-51-02-596.jpg';
+			document.body.appendChild(link);
+			link.click();
+			link.remove();
+		}
+	</script>
+
+	<!-- Инструкции: запазете вашето изображение като "logo.png" в същата папка като този файл. -->
+</body>
+</html>
